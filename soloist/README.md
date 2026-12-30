@@ -79,7 +79,7 @@ blocked.
 
 Soloist dlopens libpulse. `pulse.c` is a libpulse with only what Soloist calls:
 a threaded mainloop, a context and playback streams. Each stream's PCM goes to
-Square over a FIFO as packets (`SQPC`, a type, three bytes of padding, a
+musicaholic over a FIFO as packets (`SQPC`, a type, three bytes of padding, a
 little-endian length, the payload):
 
     H  format: u32 rate, u32 channels, u32 encoding (1 s16, 2 float)
@@ -88,8 +88,8 @@ little-endian length, the payload):
     N  the song after a dissolve is first heard
     L  u32 ms of music given by Soloist and not yet heard, five times a second
 
-`SoloistAudio` reads them into Square's own AudioOutput, so the equaliser,
-karaoke, reverb, speed and pitch apply. Crossfades are made here: Square writes
+`SoloistAudio` reads them into musicaholic's own AudioOutput, so the equaliser,
+karaoke, reverb, speed and pitch apply. Crossfades are made here: musicaholic writes
 the dissolve length to the `SQUARE_XFADE_FLAG` file before a skip, and the
 stream keeps what was ahead of the old song to fade under the new one.
 `SQUARE_XFADE_CONF` names a file (`<ms kept ahead> <dissolve ms>`) read again
@@ -102,7 +102,7 @@ position runs from the music written to the output, not from the clock.
 
 Soloist makes its own crossfade when the account's playback settings on
 Spotify's side say so (`getAudioTransition: crossfade` in its log); nothing
-here turns it off, and Square then makes none of its own over it.
+here turns it off, and musicaholic then makes none of its own over it.
 
 Teardown: jobs still queued for a stream or a context are taken out when it is
 let go of, and mainloops and contexts are not freed (a stream let go of after
@@ -141,7 +141,7 @@ the patched `libc.so.6` to link against:
   "glibc patches" above, applied to the built ld.so and libc.so.6.
 - `libsqgcc.so`, `libsqatomic.so`: libgcc_s and libatomic from the same Debian
   release, under the GPL-3.0 with the GCC Runtime Library Exception.
-- `pulse.c`, `audit.c`, `guard.c`, `launch.c`: Square's own.
+- `pulse.c`, `audit.c`, `guard.c`, `launch.c`: custom Soloist Android adaptation wrappers (GPL-3.0).
 - Soloist itself is Spotify's: never redistributed here, downloaded from
   Spotify's CDN on the user's device, and used with the user's own key under
   Spotify's terms for Soloist.
