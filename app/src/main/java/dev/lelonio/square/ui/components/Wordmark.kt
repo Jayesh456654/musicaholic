@@ -1,43 +1,32 @@
 package dev.lelonio.square.ui.components
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.border
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.material3.Icon
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
-import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import dev.lelonio.square.R
 import dev.lelonio.square.ui.theme.Ink
 
 /**
- * The name, drawn rather than typeset.
- *
- * The icon is a square wave: one stroke width, right angles only, no curve
- * anywhere. No font shipped with Android says that — a bold sans still has
- * round bowls on S and Q and a diagonal on R — and pulling in a display face
- * for six letters costs more than the six letters do.
- *
- * So the letterforms are the same primitive as the icon: polylines on a 6×10
- * grid, orthogonal segments, square caps and joins. The Q's tail drops below
- * the baseline, which is the one thing that keeps it from reading as an O.
- *
- * Sized by its height: the width follows from the grid, so callers give this a
- * height and let it measure itself.
+ * The app wordmark ("musicaholic"), sized by its [height].
  */
 @Composable
 fun SquareWordmark(
@@ -45,33 +34,16 @@ fun SquareWordmark(
     modifier: Modifier = Modifier,
     color: Color = Ink,
 ) {
-    Canvas(
-        modifier
-            .height(height)
-            // 6 glyphs on a 9.5-unit advance, over a 12-unit box.
-            .width(height * (6f * 9.5f / 12f)),
-    ) {
-        val unit = size.height / 12f
-        // The stroke stays near one unit and the advance well over the glyph
-        // width, or the counters close up and the word turns into a dark block.
-        val stroke = unit * 1.15f
-        val path = Path()
-        GLYPHS.forEachIndexed { index, lines ->
-            val originX = index * 9.5f * unit + stroke / 2f
-            lines.forEach { points ->
-                points.forEachIndexed { at, (gx, gy) ->
-                    val x = originX + gx * unit
-                    val y = gy * unit + stroke / 2f
-                    if (at == 0) path.moveTo(x, y) else path.lineTo(x, y)
-                }
-            }
-        }
-        drawPath(
-            path,
-            color = color,
-            style = Stroke(width = stroke, cap = StrokeCap.Square, join = StrokeJoin.Miter),
-        )
-    }
+    val fontSize = with(LocalDensity.current) { (height * 0.92f).toSp() }
+    Text(
+        text = "musicaholic",
+        modifier = modifier,
+        color = color,
+        fontSize = fontSize,
+        fontWeight = FontWeight.ExtraBold,
+        letterSpacing = (-0.03).em,
+        maxLines = 1,
+    )
 }
 
 /**
@@ -153,31 +125,23 @@ fun AppPlate(
                     ),
                 )
             }
-            AppGlyph(size * 0.58f)
+            AppGlyph(size * 0.72f)
         }
     }
 }
 
 /**
- * The app's mark with no plate under it.
- *
- * The launcher icon is a tile: artwork on a coloured square, because that is
- * what a launcher draws. On a page of the app itself there is nothing for a
- * tile to sit on — it reads as a sticker of the icon rather than as the app's
- * own mark — so what is used is the wave alone, in the page's ink.
- *
- * Drawn from the same file the launcher art came from — see
- * `app/icon-src/wave-square.svg` — rather than from the stroked approximation
- * the themed launcher icon carries, which was a redrawing of it by hand and
- * showed at this size.
+ * The app's cat-with-headphones mark.
  */
 @Composable
 fun AppGlyph(size: Dp, modifier: Modifier = Modifier, tint: Color = Ink) {
-    Icon(
-        painter = painterResource(R.drawable.ic_app_mark),
-        contentDescription = null,
-        tint = tint,
-        modifier = modifier.size(size),
+    Image(
+        painter = painterResource(R.drawable.ic_app_mark_cat),
+        contentDescription = "musicaholic",
+        contentScale = ContentScale.Crop,
+        modifier = modifier
+            .size(size)
+            .clip(CircleShape),
     )
 }
 

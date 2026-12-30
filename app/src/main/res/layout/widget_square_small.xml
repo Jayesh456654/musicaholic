@@ -28,7 +28,7 @@
             android:layout_marginEnd="4dp"
             android:contentDescription="@string/widget_open_app"
             android:padding="8dp"
-            android:src="@drawable/ic_app_mark" />
+            android:src="@drawable/ic_app_mark_cat" />
 
         <include
             layout="@layout/widget_now_playing"

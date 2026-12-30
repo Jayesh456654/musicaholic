@@ -281,11 +281,21 @@ class MainActivity : ComponentActivity() {
         // no setting changed for Square to open Spotify's links.
         if (intent.action == android.content.Intent.ACTION_SEND) {
             val text = intent.getStringExtra(android.content.Intent.EXTRA_TEXT)
+            dev.lelonio.square.playback.jam.SquareJamTransport.parseInvite(text)?.let { invite ->
+                dev.lelonio.square.playback.jam.SquareJamSession.init(this)
+                dev.lelonio.square.playback.jam.SquareJamSession.joinRoom(invite.link, "")
+                return
+            }
             dev.lelonio.square.data.Jam.tokenIn(text)?.let(::joinJam)
             dev.lelonio.square.data.SpotifyCreate.blendTokenIn(text)?.let(::joinBlend)
             return
         }
         if (intent.action != android.content.Intent.ACTION_VIEW) return
+        dev.lelonio.square.playback.jam.SquareJamTransport.parseInvite(intent.dataString)?.let { invite ->
+            dev.lelonio.square.playback.jam.SquareJamSession.init(this)
+            dev.lelonio.square.playback.jam.SquareJamSession.joinRoom(invite.link, "")
+            return
+        }
         // A Blend invitation: accepted, which makes the Blend.
         dev.lelonio.square.data.SpotifyCreate.blendTokenIn(intent.dataString)?.let {
             joinBlend(it)

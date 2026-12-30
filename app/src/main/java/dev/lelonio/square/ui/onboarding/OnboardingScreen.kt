@@ -374,6 +374,31 @@ internal fun SoloistSignInStep(soloist: dev.lelonio.square.ui.settings.SoloistSe
             modifier = Modifier.padding(top = 10.dp),
         )
     }
+    if (!soloist.signedIn) {
+        val ctx = androidx.compose.ui.platform.LocalContext.current
+        Spacer(Modifier.height(14.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            QuietButton(stringResource(R.string.soloist_retry), onClick = soloist.retryLaunch)
+            QuietButton(
+                "Open Spotify",
+                onClick = {
+                    val launch = ctx.packageManager.getLaunchIntentForPackage("com.spotify.music")
+                    if (launch != null) {
+                        runCatching { ctx.startActivity(launch.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
+                    } else {
+                        runCatching {
+                            ctx.startActivity(
+                                android.content.Intent(
+                                    android.content.Intent.ACTION_VIEW,
+                                    android.net.Uri.parse("https://open.spotify.com"),
+                                ).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK),
+                            )
+                        }
+                    }
+                },
+            )
+        }
+    }
 }
 
 /** One of the two engines, as a card that is picked by tapping it. */

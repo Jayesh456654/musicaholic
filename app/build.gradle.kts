@@ -57,7 +57,7 @@ android {
     experimentalProperties["android.experimental.r8.dex-startup-optimization"] = true
 
     defaultConfig {
-        applicationId = "dev.lelonio.square"
+        applicationId = "com.musicaholic.app"
         // cpal's Android host is AAudio, which the ndk crate gates at API 26.
         minSdk = 26
         // soloist-android spike: 28 lets the app execute what it downloads.
@@ -136,6 +136,8 @@ android {
          */
         create("dev") {
             initWith(getByName("release"))
+            applicationIdSuffix = ".jam"
+            versionNameSuffix = "-jam"
             isMinifyEnabled = false
             isShrinkResources = false
             // This build type is release-shaped, so BuildConfig.DEBUG is false
@@ -420,7 +422,7 @@ val cargoBuild by tasks.registering(Exec::class) {
     // up a Homebrew rust earlier on PATH, which has neither the Android targets
     // nor a new enough rustc, and reports it as "requires rustc 1.88".
     File(System.getProperty("user.home"), ".cargo/bin").takeIf { it.isDirectory }?.let {
-        environment("PATH", "${it.absolutePath}:${System.getenv("PATH")}")
+        environment("PATH", "${it.absolutePath}${File.pathSeparator}${System.getenv("PATH")}")
     }
 }
 

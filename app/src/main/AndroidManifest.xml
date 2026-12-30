@@ -3,6 +3,8 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <!-- Required to attach the reverb effect to our own audio session. -->
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
@@ -11,12 +13,6 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
     <!-- Required from API 33 for the playback notification to be visible. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <!--
-      Square updates itself: it re-implements Spotify's protocol, so the Play
-      Store is out and its own releases are the only channel there is. The user
-      still confirms every install in Android's own dialog.
-    -->
-    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <!--
       Reading the audio already on the phone. Square hands downloading to
@@ -89,6 +85,12 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="spotify" />
             </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="musicaholic" android:host="jam" />
+            </intent-filter>
 
             <!--
               The links people actually send each other.
@@ -138,11 +140,6 @@
         <!-- A file of the listener's on its way to their Spotify library; see UploadService. -->
         <service
             android:name=".data.UploadService"
-            android:exported="false"
-            android:foregroundServiceType="dataSync" />
-
-        <service
-            android:name=".update.UpdateService"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
 
@@ -211,10 +208,6 @@
                 <action android:name="android.media.browse.MediaBrowserService" />
             </intent-filter>
         </service>
-
-        <receiver
-            android:name=".update.InstallReceiver"
-            android:exported="false" />
 
         <!-- Covers for Android Auto, which reads them from the app; see CarArtwork. -->
         <provider

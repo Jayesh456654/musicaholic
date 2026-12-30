@@ -238,7 +238,7 @@ class PreferencesStore(context: Context) {
     enum class YouTubeQuality { AUTO, HIGH, LOW }
 
     private val _youtubeQuality = MutableStateFlow(
-        YouTubeQuality.entries.firstOrNull { it.name == prefs.getString(KEY_YOUTUBE_QUALITY, null) } ?: YouTubeQuality.AUTO,
+        YouTubeQuality.entries.firstOrNull { it.name == prefs.getString(KEY_YOUTUBE_QUALITY, null) } ?: YouTubeQuality.HIGH,
     )
 
     /**

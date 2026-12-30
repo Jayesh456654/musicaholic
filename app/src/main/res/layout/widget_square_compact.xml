@@ -30,7 +30,7 @@
             android:layout_height="32dp"
             android:contentDescription="@string/widget_open_app"
             android:padding="7dp"
-            android:src="@drawable/ic_app_mark" />
+            android:src="@drawable/ic_app_mark_cat" />
 
         <LinearLayout
             android:id="@+id/widget_now"

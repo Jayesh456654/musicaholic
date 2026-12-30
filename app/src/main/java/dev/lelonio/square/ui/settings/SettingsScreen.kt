@@ -120,7 +120,6 @@ import com.adamglin.phosphoricons.regular.Pause
 import com.adamglin.phosphoricons.regular.Playlist
 import androidx.compose.foundation.layout.fillMaxHeight
 import com.adamglin.phosphoricons.regular.Trash
-import com.adamglin.phosphoricons.regular.HandHeart
 import com.adamglin.phosphoricons.regular.ChatsCircle
 import com.adamglin.phosphoricons.regular.TelegramLogo
 import com.adamglin.phosphoricons.regular.Bug
@@ -244,47 +243,6 @@ fun SettingsScreen(
     // edge: registering and unregistering an activity launcher on every pass
     // is what froze that page when it was scrolled down and back up.
     val scope = rememberCoroutineScope()
-    var pendingReport by remember { mutableStateOf<java.io.File?>(null) }
-    val saveReport = rememberLauncherForActivityResult(
-        ActivityResultContracts.CreateDocument("text/plain"),
-    ) { uri ->
-        val file = pendingReport
-        pendingReport = null
-        if (uri == null || file == null) return@rememberLauncherForActivityResult
-        scope.launch {
-            runCatching {
-                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-                    context.contentResolver.openOutputStream(uri)?.use { out ->
-                        file.inputStream().use { it.copyTo(out) }
-                    } ?: error("no stream for $uri")
-                }
-                android.widget.Toast.makeText(context, context.getString(R.string.report_saved), android.widget.Toast.LENGTH_SHORT).show()
-            }.onFailure {
-                android.util.Log.w("SquareReport", "report not saved: $it")
-                android.widget.Toast.makeText(context, context.getString(R.string.report_failed), android.widget.Toast.LENGTH_SHORT).show()
-            }
-        }
-    }
-    val askToSaveReport: (java.io.File) -> Unit = { file ->
-        pendingReport = file
-        saveReport.launch(file.name)
-    }
-
-    val updater = remember(context) {
-        (context.applicationContext as dev.lelonio.square.SquareApplication).updater
-    }
-    var pendingUpdate by remember { mutableStateOf<Updater.State.Available?>(null) }
-    val installPermission = rememberLauncherForActivityResult(
-        ActivityResultContracts.StartActivityForResult(),
-    ) {
-        val update = pendingUpdate ?: return@rememberLauncherForActivityResult
-        pendingUpdate = null
-        scope.launch { if (updater.canInstall()) updater.install(update) }
-    }
-    val askToInstall: (Updater.State.Available) -> Unit = { update ->
-        pendingUpdate = update
-        installPermission.launch(updater.permissionIntent())
-    }
 
     // Set rather than assigned from inside, because the page being drawn is a
     // value handed to the animation below and cannot be written to.
@@ -974,75 +932,6 @@ fun SettingsScreen(
 
         if (shown == SettingsPage.App && "system" in openGroups) groupEnd(Group.SYSTEM)
 
-        if (shown == SettingsPage.About) item("author") {
-            Section(stringResource(R.string.developed_by)) {
-                val uriHandler = LocalUriHandler.current
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .clickable { uriHandler.openUri(GITHUB_URL) }
-                        .padding(horizontal = 18.dp, vertical = 16.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    // GitHub serves the account picture at `<user>.png`, so the
-                    // avatar follows whatever it is set to rather than being a
-                    // copy checked in here.
-                    Artwork(
-                        url = "$GITHUB_URL.png",
-                        title = GITHUB_USER,
-                        modifier = Modifier
-                            .size(54.dp)
-                            .softShadow(CircleShape, elevation = 10.dp),
-                        corner = 27.dp,
-                        decodeSize = 54.dp,
-                    )
-                    Column(
-                        Modifier
-                            .weight(1f)
-                            .padding(start = 14.dp),
-                    ) {
-                        Text(GITHUB_USER, style = MaterialTheme.typography.titleMedium)
-                        Text(
-                            GITHUB_URL.removePrefix("https://"),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = InkDim,
-                        )
-                    }
-                    Icon(
-                        PhosphorIcons.Regular.ArrowUpRight,
-                        contentDescription = null,
-                        tint = InkDim,
-                        modifier = Modifier.size(18.dp),
-                    )
-                }
-                RowDivider()
-                // Beside the name rather than under About: it is about the
-                // person who makes the app, not about the build.
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .clickable { uriHandler.openUri(KOFI_URL) }
-                        .padding(horizontal = 18.dp, vertical = 16.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Column(Modifier.weight(1f)) {
-                        Text(stringResource(R.string.support_development), style = MaterialTheme.typography.titleMedium)
-                        Text(
-                            KOFI_URL.removePrefix("https://"),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = InkDim,
-                        )
-                    }
-                    Icon(
-                        PhosphorIcons.Regular.ArrowUpRight,
-                        contentDescription = null,
-                        tint = InkDim,
-                        modifier = Modifier.size(18.dp),
-                    )
-                }
-            }
-        }
-
         // The version as a statement rather than a row: it is the one fact
         // anybody is asked for when they report something, and it was the
         // smallest line on the page.
@@ -1055,7 +944,7 @@ fun SettingsScreen(
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 Text(
-                    "Square ${BuildConfig.VERSION_NAME}",
+                    "musicaholic ${BuildConfig.VERSION_NAME}",
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold,
                 )
@@ -1067,11 +956,16 @@ fun SettingsScreen(
             }
         }
 
-        // The update on its own, never folded away: the one thing on this
-        // page somebody comes to do rather than to read.
-        if (shown == SettingsPage.About) item("update") {
-            Section(null) {
-                UpdateRow(askToInstall)
+        if (shown == SettingsPage.About) item("developer") {
+            val uriHandler = LocalUriHandler.current
+            Section("Developer") {
+                ActionRow(
+                    "Instagram · @jayesh_o29",
+                    destructive = false,
+                    icon = PhosphorIcons.Regular.ArrowUpRight,
+                ) {
+                    runCatching { uriHandler.openUri("https://www.instagram.com/jayesh_o29/") }
+                }
             }
         }
 
@@ -1080,42 +974,10 @@ fun SettingsScreen(
         if (shown == SettingsPage.About && "about" in openGroups) groupItem("about", Group.ABOUT) {
             Section(stringResource(R.string.about)) {
                 Licences()
-                RowDivider()
-                ReportRows(name = ready?.displayName, onSave = askToSaveReport)
             }
         }
 
         if (shown == SettingsPage.About && "about" in openGroups) groupEnd(Group.ABOUT)
-
-        if (shown == SettingsPage.About) groupHeading(Group.HELP, open = "help" in openGroups) { toggleGroup("help") }
-
-        // Where to take a question, an idea or a problem. Beside the report,
-        // which is what a problem needs attached: the whole errand on one
-        // page, rather than a web address to go and find.
-        if (shown == SettingsPage.About && "help" in openGroups) groupItem("help", Group.HELP) {
-            val uriHandler = LocalUriHandler.current
-            Section(stringResource(R.string.help_feedback)) {
-                ActionRow(
-                    stringResource(R.string.telegram_community),
-                    destructive = false,
-                    icon = PhosphorIcons.Regular.TelegramLogo,
-                ) { uriHandler.openUri(TELEGRAM_COMMUNITY_URL) }
-                RowDivider()
-                ActionRow(
-                    stringResource(R.string.help_discussions),
-                    destructive = false,
-                    icon = PhosphorIcons.Regular.ChatsCircle,
-                ) { uriHandler.openUri(DISCUSSIONS_URL) }
-                RowDivider()
-                ActionRow(
-                    stringResource(R.string.help_report_problem),
-                    destructive = false,
-                    icon = PhosphorIcons.Regular.Bug,
-                ) { uriHandler.openUri(NEW_ISSUE_URL) }
-            }
-        }
-
-        if (shown == SettingsPage.About && "help" in openGroups) groupEnd(Group.HELP)
 
         if (shown == SettingsPage.About) groupHeading(Group.PERMISSIONS, open = "permissions" in openGroups) { toggleGroup("permissions") }
 
@@ -1359,15 +1221,9 @@ private fun SettingsIndex(
         }
         }
 
-        // Six places, and a seventh tile that is not a place: it leaves the app
-        // for the Ko-fi page. Last, and in the same shape as the rest, because
-        // it is an offer rather than a setting — asking louder than that would
-        // be asking on a screen somebody opened to change something.
-        val uriHandler = LocalUriHandler.current
         val pages = SettingsPage.entries.filter { it != SettingsPage.Account }
         val rows = pages.chunked(2)
-        rows.forEachIndexed { index, pair ->
-            val last = index == rows.lastIndex
+        rows.forEach { pair ->
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 pair.forEach { page ->
                     PageTile(
@@ -1376,15 +1232,7 @@ private fun SettingsIndex(
                             .tileSpot(tiles, page.name) { openedNow.value == page },
                     ) { onOpen(page) }
                 }
-                // The support tile fills the gap a row of one would leave, and
-                // makes its own row when the pages divide evenly.
-                if (last && pair.size == 1) {
-                    SupportTile(Modifier.weight(1f).recedes(true, behind)) { uriHandler.openUri(KOFI_URL) }
-                }
-            }
-            if (last && pair.size == 2) {
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    SupportTile(Modifier.weight(1f).recedes(true, behind)) { uriHandler.openUri(KOFI_URL) }
+                if (pair.size == 1) {
                     Spacer(Modifier.weight(1f))
                 }
             }
@@ -1485,7 +1333,7 @@ private fun StorageChart() {
 @Composable
 private fun IndexFooter() {
     Text(
-        "Square ${BuildConfig.VERSION_NAME}",
+        "musicaholic ${BuildConfig.VERSION_NAME}",
         style = MaterialTheme.typography.bodySmall,
         color = InkDim,
         modifier = Modifier.arrives("caption").fillMaxWidth().padding(top = 8.dp),
@@ -1500,18 +1348,6 @@ private fun PageTile(page: SettingsPage, modifier: Modifier = Modifier, onClick:
         icon = page.icon,
         title = stringResource(page.title),
         summary = stringResource(page.summary),
-        modifier = modifier,
-        onClick = onClick,
-    )
-}
-
-/** Not a page: the one tile that leaves the app. */
-@Composable
-private fun SupportTile(modifier: Modifier = Modifier, onClick: () -> Unit) {
-    Tile(
-        icon = PhosphorIcons.Regular.HandHeart,
-        title = stringResource(R.string.support_development),
-        summary = KOFI_URL.removePrefix("https://"),
         modifier = modifier,
         onClick = onClick,
     )
@@ -2666,7 +2502,6 @@ private enum class Group(@StringRes val title: Int, @StringRes val summary: Int,
     ANIMATIONS(R.string.settings_group_animations, R.string.settings_group_animations_summary, PhosphorIcons.Regular.PlayCircle),
     SYSTEM(R.string.page_app_system, R.string.settings_group_system_summary, PhosphorIcons.Regular.GearSix),
     ABOUT(R.string.about, R.string.settings_group_about_summary, PhosphorIcons.Regular.Info),
-    HELP(R.string.help_feedback, R.string.settings_group_help_summary, PhosphorIcons.Regular.Lifebuoy),
     PERMISSIONS(R.string.permissions_asked, R.string.settings_group_permissions_summary, PhosphorIcons.Regular.ShieldCheck),
 }
 
@@ -2983,9 +2818,6 @@ private val LICENCES = listOf(
     "libgcc_s, libatomic (for Soloist)" to "GPL-3.0 with GCC Runtime Library Exception",
 )
 
-private const val GITHUB_USER = "Lelonio"
-private const val GITHUB_URL = "https://github.com/Lelonio"
-private const val KOFI_URL = "https://ko-fi.com/lelonio"
 private const val DISCUSSIONS_URL = "https://github.com/Lelonio/Square/discussions"
 private const val TELEGRAM_COMMUNITY_URL = "https://t.me/+SAOhZ4HTFpMwNDJk"
 private const val NEW_ISSUE_URL = "https://github.com/Lelonio/Square/issues/new/choose"

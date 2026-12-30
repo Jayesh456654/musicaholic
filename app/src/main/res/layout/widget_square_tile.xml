@@ -81,7 +81,7 @@
                 android:layout_height="28dp"
                 android:contentDescription="@string/widget_open_app"
                 android:padding="5dp"
-                android:src="@drawable/ic_app_mark" />
+                android:src="@drawable/ic_app_mark_cat" />
 
             <FrameLayout
                 android:layout_width="0dp"

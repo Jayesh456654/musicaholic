@@ -31,7 +31,7 @@ class QualityStore(context: Context) {
 
     private val _quality = MutableStateFlow(
         Quality.entries.firstOrNull { it.key == prefs.getString(KEY_QUALITY, null) }
-            ?: Quality.Auto,
+            ?: Quality.High,
     )
     val quality: StateFlow<Quality> = _quality.asStateFlow()
 

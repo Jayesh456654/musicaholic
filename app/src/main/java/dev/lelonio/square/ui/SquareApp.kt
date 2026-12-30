@@ -204,6 +204,8 @@ import com.adamglin.phosphoricons.bold.House
 import com.adamglin.phosphoricons.bold.MusicNotes
 import com.adamglin.phosphoricons.bold.SquaresFour
 import com.adamglin.phosphoricons.bold.Broadcast
+import com.adamglin.phosphoricons.bold.Users
+import com.adamglin.phosphoricons.regular.Users
 import com.adamglin.phosphoricons.bold.MagnifyingGlass
 import com.adamglin.phosphoricons.fill.SquaresFour
 import com.adamglin.phosphoricons.fill.Broadcast
@@ -246,6 +248,7 @@ object Routes {
     const val HOME = "home"
     const val NEW = "new"
     const val RADIO = "radio"
+    const val JAM = "jam"
     const val SEARCH = "search"
     const val LIBRARY = "library"
     const val PLAYLIST = "playlist"
@@ -442,13 +445,13 @@ private val BarHeight = 61.dp
 
 /** The pages that are somewhere you are, rather than somewhere you went. */
 private val TAB_ROUTES =
-    setOf(Routes.HOME, Routes.NEW, Routes.RADIO, Routes.LIBRARY, Routes.SEARCH)
+    setOf(Routes.HOME, Routes.NEW, Routes.RADIO, Routes.JAM, Routes.LIBRARY, Routes.SEARCH)
 
 /** The tabs in the order the bar shows them. */
-private val TAB_ORDER = listOf(Routes.HOME, Routes.NEW, Routes.RADIO, Routes.LIBRARY, Routes.SEARCH)
+private val TAB_ORDER = listOf(Routes.HOME, Routes.NEW, Routes.RADIO, Routes.JAM, Routes.LIBRARY, Routes.SEARCH)
 
 /** Where each tab sits across the screen, as a share of its width. */
-private val TAB_X = floatArrayOf(0.144f, 0.322f, 0.5f, 0.678f, 0.857f)
+private val TAB_X = floatArrayOf(0.12f, 0.272f, 0.424f, 0.576f, 0.728f, 0.88f)
 
 /**
  * +1 when moving to a tab to the right of the one left, -1 to the left; null
@@ -715,6 +718,55 @@ fun SquareApp(
         .preferences.showConnectedDevice.collectAsStateWithLifecycle()
     val remoteLabel = stringResource(R.string.playing_on, remote?.deviceName.orEmpty())
     val playback = remote?.asPlaybackState(if (showConnectedDevice) remoteLabel else "") ?: local
+
+    // Keep Group Jam wired to whichever playback engine is active (Spotify or YouTube Music).
+    val latestPlayback by rememberUpdatedState(playback)
+    val latestPlayer by rememberUpdatedState(player)
+    val latestOnPlay by rememberUpdatedState(onPlay)
+    val jamLabel = stringResource(R.string.jam_title)
+    androidx.compose.runtime.DisposableEffect(Unit) {
+        dev.lelonio.square.playback.jam.SquareJamSession.attachAdapter(
+            dev.lelonio.square.playback.jam.SquareJamSession.PlaybackAdapter(
+                getCurrentTrack = {
+                    val pb = latestPlayback
+                    val uri = pb.mediaId ?: return@PlaybackAdapter null
+                    dev.lelonio.square.playback.jam.JamTrack(
+                        uri = uri,
+                        title = pb.title,
+                        artist = pb.artist,
+                        album = pb.album,
+                        artworkUrl = pb.artworkUrl,
+                        durationMs = pb.durationMs,
+                        explicit = pb.explicit,
+                    )
+                },
+                getPositionMs = {
+                    (dev.lelonio.square.playback.HeardPosition.player?.invoke()?.currentPosition
+                        ?: latestPlayer?.currentPosition
+                        ?: 0L).coerceAtLeast(0L)
+                },
+                isPlaying = { latestPlayback.isPlaying },
+                getSpeed = { latestPlayback.speed.takeIf { it > 0f } ?: 1f },
+                onLoadTrack = { track, positionMs, play ->
+                    val catalogTrack = CatalogTrack(
+                        uri = track.uri,
+                        name = track.title,
+                        artist = track.artist,
+                        album = track.album,
+                        durationMs = track.durationMs,
+                        explicit = track.explicit,
+                        artworkUrl = track.artworkUrl,
+                    )
+                    latestOnPlay(listOf(catalogTrack), 0, null, false, jamLabel, positionMs)
+                    if (!play) latestPlayer?.pause()
+                },
+                onPlay = { latestPlayer?.play() },
+                onPause = { latestPlayer?.pause() },
+                onSeek = { positionMs -> latestPlayer?.seekTo(positionMs) },
+            ),
+        )
+        onDispose { }
+    }
 
     // Commands to another device are HTTP requests, so none of them may run on
     // the main thread; the screen redraws when the cluster update comes back.
@@ -1922,9 +1974,8 @@ fun SquareApp(
                 // counted here too: the layer below is only recorded while
                 // something is reading it, and a panel over an unrecorded
                 // backdrop has nothing to refract — it came out flat.
-                var updateOpen by remember { mutableStateOf(false) }
                 val sheetsOpen = trackMenu != null || addToPlaylist.open || playlistMenu != null ||
-                    sharedTrack != null || friendsOpen || updateOpen || sheetHost.open
+                    sharedTrack != null || friendsOpen || sheetHost.open
                 // Kept on a little past the close, or the layer would stop
                 // being recorded while the sheet is still fading out over it
                 // and the panel would go black on the way down.
@@ -2138,7 +2189,19 @@ fun SquareApp(
                                 youtubeMode =
                                     backend == dev.lelonio.square.backend.BackendId.YOUTUBE_MUSIC,
                                 onRetryOnline = viewModel::retryOnline,
-                                youtubeHome = youtubeHome,
+                                youtubeHome = remember(youtubeHome) {
+                                    youtubeHome.copy(
+                                        rows = youtubeHome.rows.map { row ->
+                                            row.copy(
+                                                tracks = row.tracks.filter {
+                                                    dev.lelonio.square.playback.jam.SmartTasteEngine.isTrackAllowed(
+                                                        it.name, it.artist, it.album,
+                                                    )
+                                                },
+                                            )
+                                        },
+                                    )
+                                },
                                 shelves = homeShelves,
                                 shelvesLoading = homeShelvesLoading,
                                 podcastShelves = podcastShelves,
@@ -2147,6 +2210,71 @@ fun SquareApp(
                                 wrappedShelves = wrappedShelves,
                                 wrappedLoading = wrappedLoading,
                                 onWantWrapped = viewModel::loadWrappedShelves,
+                                smartPicks = run {
+                                    LaunchedEffect(Unit) {
+                                        dev.lelonio.square.playback.jam.SmartTasteEngine.init(context)
+                                    }
+                                    var liveRadio by remember {
+                                        mutableStateOf<List<dev.lelonio.square.data.CatalogTrack>>(emptyList())
+                                    }
+                                    LaunchedEffect(playback.mediaId, playback.isPlaying) {
+                                        dev.lelonio.square.playback.jam.SquareJamSession.notifyLocalPlaybackChanged()
+                                        val playingUri = playback.mediaId.orEmpty()
+                                        if (playingUri.isNotBlank()) {
+                                            dev.lelonio.square.playback.jam.SmartTasteEngine.recordPlay(
+                                                title = playback.title,
+                                                artist = playback.artist,
+                                                uri = playingUri,
+                                            )
+                                            if (playingUri.startsWith(dev.lelonio.square.backend.youtube.YouTubeBackend.TRACK_PREFIX) ||
+                                                playingUri.startsWith(dev.lelonio.square.backend.youtube.YouTubeBackend.VIDEO_PREFIX)
+                                            ) {
+                                                liveRadio = kotlinx.coroutines.withTimeoutOrNull(4_000L) {
+                                                    viewModel.radioFor(playingUri)
+                                                }.orEmpty()
+                                            }
+                                        }
+                                    }
+                                    val seedCatalog = remember(playback.mediaId, playback.title, playback.artist) {
+                                        playback.mediaId?.takeIf { it.isNotBlank() }?.let { uri ->
+                                            dev.lelonio.square.data.CatalogTrack(
+                                                uri = uri,
+                                                name = playback.title,
+                                                artist = playback.artist,
+                                                album = playback.album,
+                                                artworkUrl = playback.artworkUrl,
+                                                durationMs = playback.durationMs,
+                                            )
+                                        }
+                                    }
+                                    remember(
+                                        liveRadio,
+                                        recent,
+                                        feed.topTracks,
+                                        newPage.songs,
+                                        feed.allTimeTracks,
+                                        youtubeHome.rows,
+                                        seedCatalog?.uri,
+                                    ) {
+                                        dev.lelonio.square.playback.jam.SmartTasteEngine.rankCatalogTracks(
+                                            candidates = liveRadio + recent + feed.topTracks +
+                                                newPage.songs + feed.allTimeTracks +
+                                                youtubeHome.rows.flatMap { it.tracks },
+                                            seedTrack = seedCatalog,
+                                            limit = 16,
+                                        )
+                                    }
+                                },
+                                smartTitle = dev.lelonio.square.playback.jam.SmartTasteEngine.timeBucketGreeting(),
+                                onPlaySmartMix = { tracks, index ->
+                                    onPlay(tracks, index, null, false, dev.lelonio.square.playback.jam.SmartTasteEngine.timeBucketGreeting(), 0L)
+                                },
+                                onOpenJam = {
+                                    navController.navigate(Routes.JAM) {
+                                        launchSingleTop = true
+                                        restoreState = true
+                                    }
+                                },
                                 onPlayEpisode = { entry, label ->
                                     onPlay(
                                         listOf(
@@ -2345,6 +2473,82 @@ fun SquareApp(
                                     }
                                 },
                             )
+                            }
+                        }
+
+                        composable(Routes.JAM) {
+                            TabPage(Routes.JAM, back = tabBack) {
+                                val currentJamTrack = playback.mediaId?.let { uri ->
+                                    dev.lelonio.square.playback.jam.JamTrack(
+                                        uri = uri,
+                                        title = playback.title,
+                                        artist = playback.artist,
+                                        album = playback.album,
+                                        artworkUrl = playback.artworkUrl,
+                                        durationMs = playback.durationMs,
+                                        explicit = playback.explicit,
+                                    )
+                                }
+                                val suggestedTracks = remember(
+                                    recent,
+                                    feed.topTracks,
+                                    newPage.songs,
+                                    feed.allTimeTracks,
+                                    youtubeHome.rows,
+                                    currentJamTrack?.uri,
+                                ) {
+                                    val raw = (recent + feed.topTracks + newPage.songs + feed.allTimeTracks +
+                                        youtubeHome.rows.flatMap { it.tracks })
+                                        .filter { it.uri.isNotBlank() && it.name.isNotBlank() }
+                                        .map { t ->
+                                            dev.lelonio.square.playback.jam.JamTrack(
+                                                uri = t.uri,
+                                                title = t.name,
+                                                artist = t.artist,
+                                                album = t.album,
+                                                artworkUrl = t.artworkUrl,
+                                                durationMs = t.durationMs,
+                                                explicit = t.explicit,
+                                            )
+                                        }
+                                    dev.lelonio.square.playback.jam.SmartTasteEngine.rankJamTracks(
+                                        candidates = raw,
+                                        seedTrack = currentJamTrack,
+                                        limit = 12,
+                                    )
+                                }
+                                val suggestedPlaylists = remember(
+                                    homeShelves,
+                                    youtubeHome.rows,
+                                    ready?.playlists,
+                                ) {
+                                    (homeShelves.flatMap { it.items } +
+                                        youtubeHome.rows.flatMap { it.items } +
+                                        ready?.playlists.orEmpty())
+                                        .distinctBy { it.uri }
+                                        .take(10)
+                                }
+                                dev.lelonio.square.ui.jam.JamTabScreen(
+                                    defaultName = ready?.displayName.orEmpty(),
+                                    currentTrack = currentJamTrack,
+                                    suggestedTracks = suggestedTracks,
+                                    suggestedPlaylists = suggestedPlaylists,
+                                    contentPadding = listPadding,
+                                    showSpotifySoloistJam = backend == dev.lelonio.square.backend.BackendId.SPOTIFY,
+                                    onPlayTrack = { track ->
+                                        val catalogTrack = CatalogTrack(
+                                            uri = track.uri,
+                                            name = track.title,
+                                            artist = track.artist,
+                                            album = track.album,
+                                            durationMs = track.durationMs,
+                                            explicit = track.explicit,
+                                            artworkUrl = track.artworkUrl,
+                                        )
+                                        onPlay(listOf(catalogTrack), 0, null, false, jamLabel, 0L)
+                                    },
+                                    onOpenPlaylist = openList,
+                                )
                             }
                         }
 
@@ -3275,6 +3479,7 @@ fun SquareApp(
                                     Routes.HOME,
                                     Routes.NEW,
                                     Routes.RADIO,
+                                    Routes.JAM,
                                     Routes.LIBRARY,
                                     Routes.SEARCH,
                                 )
@@ -3349,6 +3554,16 @@ fun SquareApp(
                                 ) {
                                     viewModel.clearPageHistory()
                                     navController.switchTab(Routes.RADIO)
+                                }
+                                BarTab(
+                                    R.string.jam_title,
+                                    PhosphorIcons.Bold.Users,
+                                    activeTab == Routes.JAM,
+                                    tabAccent,
+                                    barInk,
+                                ) {
+                                    viewModel.clearPageHistory()
+                                    navController.switchTab(Routes.JAM)
                                 }
                                 BarTab(
                                     R.string.library,
@@ -3517,6 +3732,39 @@ fun SquareApp(
                             onClick = {
                                 viewModel.clearPageHistory()
                                 navController.switchTab(Routes.RADIO)
+                            },
+                        )
+                        tab(
+                            key = Routes.JAM,
+                            title = {
+                                Text(
+                                    stringResource(R.string.jam_title),
+                                    fontSize = 9.sp,
+                                    lineHeight = 11.sp,
+                                    style = LocalTextStyle.current.copy(
+                                        platformStyle = androidx.compose.ui.text.PlatformTextStyle(
+                                            includeFontPadding = false,
+                                        ),
+                                        lineHeightStyle = androidx.compose.ui.text.style.LineHeightStyle(
+                                            alignment = androidx.compose.ui.text.style.LineHeightStyle.Alignment.Center,
+                                            trim = androidx.compose.ui.text.style.LineHeightStyle.Trim.Both,
+                                        ),
+                                    ),
+                                    fontWeight = FontWeight.Bold,
+                                    color = if (activeTab == Routes.JAM) tabAccent else barInk,
+                                )
+                            },
+                            icon = {
+                                Icon(
+                                    PhosphorIcons.Bold.Users,
+                                    contentDescription = stringResource(R.string.jam_title),
+                                    tint = if (activeTab == Routes.JAM) tabAccent else barInk,
+                                    modifier = Modifier.size(TabIcon),
+                                )
+                            },
+                            onClick = {
+                                viewModel.clearPageHistory()
+                                navController.switchTab(Routes.JAM)
                             },
                         )
                         tab(
@@ -4628,8 +4876,6 @@ fun SquareApp(
                 // Here rather than at the top of the app: a sheet made of
                 // glass has to be drawn where there is a layer to refract, and
                 // this is the layer the other sheets use.
-                UpdatePrompt(overlayBackdrop, onOpenChange = { updateOpen = it })
-
                 AddToPlaylistSheet(
                     state = addToPlaylist,
                     backdrop = overlayBackdrop,
@@ -4728,6 +4974,11 @@ fun SquareApp(
                     }
                 }
 
+                val tasteDone by dev.lelonio.square.playback.jam.SmartTasteEngine.tasteCompleted
+                    .collectAsStateWithLifecycle()
+                LaunchedEffect(Unit) {
+                    dev.lelonio.square.playback.jam.SmartTasteEngine.init(context)
+                }
                 if (!backendChosen) {
                     BackendChoiceScreen(onChoose = preferences::setBackend)
                 } else if (
@@ -4750,6 +5001,8 @@ fun SquareApp(
                             viewModel.setOnboarded(true)
                         },
                     )
+                } else if (!tasteDone) {
+                    dev.lelonio.square.ui.onboarding.TasteOnboardingScreen(onDone = {})
                 }
             }
         }
@@ -4794,7 +5047,7 @@ private fun BottomBar(
     // do something and come back — and giving it the same weight as the places
     // made all of them read as places.
     val routes = remember {
-        listOf(Routes.HOME, Routes.NEW, Routes.RADIO, Routes.LIBRARY)
+        listOf(Routes.HOME, Routes.NEW, Routes.RADIO, Routes.JAM, Routes.LIBRARY)
     }
 
     // The last tab that was actually on screen, held across screens that are not
@@ -4862,10 +5115,16 @@ private fun BottomBar(
                 routeIndex >= 0 && selected == 2,
             ) { onSelect(Routes.RADIO) }
             BottomItem(
+                stringResource(R.string.jam_title),
+                PhosphorIcons.Bold.Users,
+                PhosphorIcons.Regular.Users,
+                routeIndex >= 0 && selected == 3,
+            ) { onSelect(Routes.JAM) }
+            BottomItem(
                 stringResource(R.string.library),
                 PhosphorIcons.Fill.MusicNotes,
                 PhosphorIcons.Bold.MusicNotes,
-                routeIndex >= 0 && selected == 3,
+                routeIndex >= 0 && selected == 4,
             ) { onSelect(Routes.LIBRARY) }
             }
         }

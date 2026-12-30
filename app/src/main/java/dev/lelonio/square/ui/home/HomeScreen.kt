@@ -208,6 +208,11 @@ fun HomeScreen(
     onWantWrapped: () -> Unit = {},
     /** An episode tile: played, not opened. */
     onPlayEpisode: (CatalogPlaylist, String) -> Unit = { _, _ -> },
+    /** On-device ML & radio ranked smart picks for the Home dashboard. */
+    smartPicks: List<CatalogTrack> = emptyList(),
+    smartTitle: String = "Picked for you",
+    onPlaySmartMix: (List<CatalogTrack>, Int) -> Unit = { _, _ -> },
+    onOpenJam: () -> Unit = {},
 ) {
     if (youtubeMode) {
         YouTubeHome(
@@ -229,6 +234,10 @@ fun HomeScreen(
             onLoadMore = onLoadMoreYouTube,
             signedIn = youtubeSignedIn,
             onSignIn = onYouTubeSignIn,
+            smartPicks = smartPicks,
+            smartTitle = smartTitle,
+            onPlaySmartMix = onPlaySmartMix,
+            onOpenJam = onOpenJam,
         )
         return
     }
@@ -488,6 +497,20 @@ fun HomeScreen(
                 if (offline) {
                     item(key = "offline") {
                         dev.lelonio.square.ui.components.OfflineNotice(onRetry = onRetryOnline)
+                    }
+                }
+
+                if ((filter == Feed.ALL || filter == Feed.FOR_YOU) && smartPicks.isNotEmpty()) {
+                    item(key = "smart-dashboard-head") {
+                        SmartDashboardHeader(
+                            title = smartTitle,
+                            backdrop = backdrop,
+                            onPlayMix = { onPlaySmartMix(smartPicks, 0) },
+                            onOpenJam = onOpenJam,
+                        )
+                    }
+                    item(key = "smart-dashboard-row") {
+                        TrackRow(smartPicks) { index -> onPlaySmartMix(smartPicks, index) }
                     }
                 }
 
@@ -1590,6 +1613,73 @@ private fun GlassAction(label: String, backdrop: Backdrop, onClick: () -> Unit) 
  * screen with rows invented to look busy.
  */
 @Composable
+private fun SmartDashboardHeader(
+    title: String,
+    backdrop: Backdrop,
+    onPlayMix: () -> Unit,
+    onOpenJam: () -> Unit,
+) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Row(
+            Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text(
+                    title,
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = Ink,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    "Tailored from your vibe & live radio",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = InkDim,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                dev.lelonio.square.ui.glass.LiquidButton(
+                    onClick = onPlayMix,
+                    backdrop = backdrop,
+                    tint = dev.lelonio.square.ui.theme.Accent,
+                    contentHeight = 34.dp,
+                ) {
+                    Text(
+                        "Play Mix",
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.SemiBold,
+                        color = Ink,
+                    )
+                }
+                dev.lelonio.square.ui.glass.LiquidButton(
+                    onClick = onOpenJam,
+                    backdrop = backdrop,
+                    surfaceColor = Ink.copy(alpha = 0.10f),
+                    contentHeight = 34.dp,
+                ) {
+                    Text(
+                        "Jam",
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.SemiBold,
+                        color = Ink,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
 private fun YouTubeHome(
     contentPadding: PaddingValues,
     home: MainViewModel.YouTubeHomeState,
@@ -1605,6 +1695,10 @@ private fun YouTubeHome(
     onLoadMore: () -> Unit,
     signedIn: Boolean,
     onSignIn: () -> Unit,
+    smartPicks: List<CatalogTrack> = emptyList(),
+    smartTitle: String = "Picked for you",
+    onPlaySmartMix: (List<CatalogTrack>, Int) -> Unit = { _, _ -> },
+    onOpenJam: () -> Unit = {},
 ) {
     val empty = home.rows.isEmpty() && recent.isEmpty()
     if (empty) {
@@ -1709,6 +1803,20 @@ private fun YouTubeHome(
                     backdrop = backdrop,
                     onPick = onPickChip,
                 )
+            }
+        }
+
+        if (smartPicks.isNotEmpty()) {
+            item(key = "yt-smart-dashboard-head") {
+                SmartDashboardHeader(
+                    title = smartTitle,
+                    backdrop = backdrop,
+                    onPlayMix = { onPlaySmartMix(smartPicks, 0) },
+                    onOpenJam = onOpenJam,
+                )
+            }
+            item(key = "yt-smart-dashboard-row") {
+                TrackRow(smartPicks) { index -> onPlaySmartMix(smartPicks, index) }
             }
         }
 

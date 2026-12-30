@@ -3,6 +3,7 @@ package dev.lelonio.square.playback.soloist
 import android.content.Context
 import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
+import android.net.wifi.WifiManager
 import android.util.Log
 
 /**
@@ -10,8 +11,9 @@ import android.util.Log
  *
  * Soloist answers Connect's sign-in on a local HTTP port (ZeroConf) and would
  * announce it over mDNS itself, but in the app sandbox it finds no IPv4
- * address to announce. Android's NsdManager announces the same service, so the
- * Spotify app on the network lists "Square" and signs Soloist in when it is
+ * address to announce. Android's NsdManager announces the same service (with a
+ * Wi-Fi multicast lock so mDNS packets aren't dropped on ColorOS/MIUI/Android),
+ * so the Spotify app on the network lists the device and signs Soloist in when
  * picked; after that Soloist keeps its credentials.
  */
 internal object ZeroConf {
@@ -19,11 +21,19 @@ internal object ZeroConf {
     private const val TYPE = "_spotify-connect._tcp"
 
     private var listener: NsdManager.RegistrationListener? = null
+    private var multicastLock: WifiManager.MulticastLock? = null
 
     @Synchronized
     fun announce(context: Context, port: Int, path: String) {
         val nsd = context.getSystemService(NsdManager::class.java) ?: return
         withdraw(context)
+        runCatching {
+            val wifi = context.applicationContext.getSystemService(WifiManager::class.java)
+            multicastLock = wifi?.createMulticastLock("musicaholic_zeroconf")?.apply {
+                setReferenceCounted(false)
+                acquire()
+            }
+        }
         val info = NsdServiceInfo().apply {
             serviceName = dev.lelonio.square.playback.ConnectName.forSoloist(context)
             serviceType = TYPE
@@ -49,9 +59,15 @@ internal object ZeroConf {
 
     @Synchronized
     fun withdraw(context: Context) {
-        val registration = listener ?: return
+        val registration = listener
         listener = null
-        val nsd = context.getSystemService(NsdManager::class.java) ?: return
-        runCatching { nsd.unregisterService(registration) }
+        if (registration != null) {
+            val nsd = context.getSystemService(NsdManager::class.java)
+            if (nsd != null) runCatching { nsd.unregisterService(registration) }
+        }
+        runCatching {
+            if (multicastLock?.isHeld == true) multicastLock?.release()
+        }
+        multicastLock = null
     }
 }

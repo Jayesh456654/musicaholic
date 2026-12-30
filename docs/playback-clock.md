@@ -35,7 +35,7 @@ one before: a song, a seek, a mix coming back to its tempo.
 into a place on the music (`Stamps`, `SongLine`):
 
 1. Our libpulse sends, with the music, the moment Soloist took each piece to
-   be played (packet `T`). Reckoned from when Square read the music instead, it
+   be played (packet `T`). Reckoned from when the app read the music instead, it
    was off by whatever the FIFO held, up to a third of a second.
 2. Soloist's word is still good to a tenth of a second or two only, and worse
    as a song begins: its clock starts with the music, while the first of that

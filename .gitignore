@@ -16,6 +16,7 @@ app/.cxx/
 
 # Local agent settings: machine-specific, and no business in a public repo
 .claude/
+.serena/
 
 # Signing. The keystore and its passwords never go near the repository.
 *.jks
@@ -32,3 +33,7 @@ keystore.properties
 # named: a capture saved as .txt is still a capture.
 *.har
 *.har.txt
+
+# Cloudflare Wrangler & Node
+.wrangler/
+node_modules/

@@ -1011,7 +1011,9 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private fun named(id: String, name: String): String =
         // The name already says Square (see ConnectName); said again only for
         // a name from before it did.
-        if (dev.lelonio.square.data.RemoteConnect.isThisPhone(id) && !name.endsWith("(Square)")) {
+        if (dev.lelonio.square.data.RemoteConnect.isThisPhone(id) &&
+            !name.endsWith("(musicaholic)") && !name.endsWith("(Square)")
+        ) {
             string(R.string.device_this_app, name)
         } else {
             name
@@ -1268,7 +1270,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         val here = dev.lelonio.square.playback.soloist.SoloistEngine.state.value
         val target = devices.firstOrNull { it.id == deviceId }
         if (soloistId != null && deviceId != soloistId && here.active && here.uri != null &&
-            target != null && target.name.endsWith("(Square)")
+            target != null && (target.name.endsWith("(musicaholic)") || target.name.endsWith("(Square)"))
         ) {
             val uris = (listOf(here.uri) + here.upcoming.map { it.song.uri })
                 .filter { it.startsWith("spotify:track:") || it.startsWith("spotify:episode:") }

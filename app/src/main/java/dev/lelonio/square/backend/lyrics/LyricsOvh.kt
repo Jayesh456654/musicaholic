@@ -25,7 +25,7 @@ object LyricsOvh {
         .build()
 
     private const val BASE_URL = "https://api.lyrics.ovh/v1"
-    private const val USER_AGENT = "SquareMusicApp/1.0"
+    private const val USER_AGENT = "MusicaholicApp/1.0"
 
     suspend fun lyrics(title: String, artist: String, durationMs: Long): Lyrics? =
         withContext(Dispatchers.IO) {

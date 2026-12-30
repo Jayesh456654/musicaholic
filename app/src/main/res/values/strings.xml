@@ -5,7 +5,7 @@
     through Crowdin (see crowdin.yml).
 -->
 <resources>
-    <string name="app_name">Square</string>
+    <string name="app_name">musicaholic</string>
 
     <!-- Shared -->
     <string name="back">Back</string>
@@ -113,9 +113,9 @@
     <string name="top_tracks">Top songs</string>
     <string name="search_in_tracks">Search these songs</string>
     <string name="no_tracks">No songs</string>
-    <string name="no_results_for">No results for “%1$s”</string>
+    <string name="no_results_for">No results for â€œ%1$sâ€</string>
     <string name="more_tracks_coming">More songs on the way</string>
-    <string name="track_count_and_length"> · %1$d songs · %2$s</string>
+    <string name="track_count_and_length"> Â· %1$d songs Â· %2$s</string>
     <string name="hours_minutes">%1$dh %2$dmin</string>
     <string name="minutes_only">%1$dmin</string>
     <string name="artist_needs_app">Opening an artist needs your own Spotify application; set it up in Search.</string>
@@ -143,7 +143,7 @@
     <string name="add_failed">%1$s could not be added to. If the playlist is not yours, you cannot change it.</string>
     <string name="like_failed">Could not add to Liked Songs.</string>
     <string name="unlike_failed">Could not remove from Liked Songs.</string>
-    <string name="permission_needed">Square needs a permission it was not given. Reconnect the account in Settings.</string>
+    <string name="permission_needed">musicaholic needs a permission it was not given. Reconnect the account in Settings.</string>
     <string name="remove_failed">%1$s could not be changed. Try again in a moment.</string>
 
     <!-- Player -->
@@ -157,8 +157,8 @@
     <string name="reverb">Reverb</string>
     <string name="eight_d">8D</string>
     <string name="acapella">A cappella</string>
-    <string name="stems_downloading">Downloading the voice model… %1$d%%</string>
-    <string name="stems_loading">Preparing the voice model…</string>
+    <string name="stems_downloading">Downloading the voice modelâ€¦ %1$d%%</string>
+    <string name="stems_loading">Preparing the voice modelâ€¦</string>
     <string name="stems_failed">The voice model is unavailable</string>
     <string name="separation">Voice separation</string>
     <string name="separation_quality">Quality (MDX-Net, on the GPU)</string>
@@ -203,7 +203,7 @@
     <string name="save_report">Save a report</string>
     <string name="report_saved">Report saved</string>
     <string name="send_report">Send a report</string>
-    <string name="report_preparing">Preparing the report…</string>
+    <string name="report_preparing">Preparing the reportâ€¦</string>
     <string name="report_failed">The report could not be prepared.</string>
     <string name="send_report_note">What the app recorded about its last crashes and recent activity, with your account taken out, to attach to an issue on GitHub. Nothing is sent unless you send it.</string>
     <string name="scope_top_artists">Artists you listen to</string>
@@ -258,7 +258,7 @@
     <string name="onboarding_step_of">Step %1$d of %2$d</string>
     <string name="onboarding_login_title">Log in to Spotify</string>
     <string name="onboarding_login_1">The browser opens on Spotify\'s page. You authorise, and it brings you back here.</string>
-    <string name="onboarding_login_2">You only ever type your password on Spotify\'s own page: Square never sees it.</string>
+    <string name="onboarding_login_2">You only ever type your password on Spotify\'s own page: musicaholic never sees it.</string>
     <string name="onboarding_login_done">Logged in</string>
     <string name="onboarding_open_dashboard">Open the dashboard</string>
     <string name="onboarding_done_title">All set</string>
@@ -272,25 +272,25 @@
     <string name="system_language">Phone language</string>
     <string name="presets">PRESETS</string>
     <string name="check_for_updates">Check for updates</string>
-    <string name="update_checking">Checking…</string>
+    <string name="update_checking">Checkingâ€¦</string>
     <string name="update_none">Up to date</string>
     <string name="update_available">%1$s available</string>
     <string name="update_now">Update</string>
-    <string name="update_downloading">Downloading…</string>
+    <string name="update_downloading">Downloadingâ€¦</string>
     <string name="update_channel">App updates</string>
     <string name="update_installing">Waiting for you to confirm</string>
-    <string name="update_needs_permission">Allow installing — tap</string>
-    <string name="update_failed">Not now — tap to retry</string>
-    <string name="update_signed_differently">This copy of Square is signed differently from the releases on GitHub, so Android refuses to update it. Uninstall Square once, then install the latest version from the releases page. Updates work from then on.</string>
+    <string name="update_needs_permission">Allow installing â€” tap</string>
+    <string name="update_failed">Not now â€” tap to retry</string>
+    <string name="update_signed_differently">This copy of musicaholic is signed differently from the releases on GitHub, so Android refuses to update it. Uninstall musicaholic once, then install the latest version from the releases page. Updates work from then on.</string>
     <string name="update_no_space">Not enough space on the phone to install the update.</string>
     <string name="update_did_not_install">Android did not install the update. Try again, or install it from the releases page.</string>
     <string name="update_open_releases">Open releases</string>
-    <string name="update_reinstall">Reinstall from GitHub — tap</string>
+    <string name="update_reinstall">Reinstall from GitHub â€” tap</string>
     <string name="quality">Audio quality</string>
     <string name="backend">Source</string>
     <string name="backend_spotify">Spotify</string>
     <string name="backend_youtube">YouTube Music</string>
-    <string name="backend_note">Spotify plays your own account: its library, its playlists, its devices. YouTube Music is anonymous here — search and playback work, an account library does not. Changing this restarts playback.</string>
+    <string name="backend_note">Spotify plays your own account: its library, its playlists, its devices. YouTube Music is anonymous here â€” search and playback work, an account library does not. Changing this restarts playback.</string>
     <string name="backend_choice_title">Where do you want to listen from?</string>
     <string name="backend_choice_subtitle">You can pick the other one later, in the settings.</string>
     <string name="backend_choice_spotify_note">Your library, your playlists and your Connect devices.</string>
@@ -315,7 +315,7 @@
     <string name="quality_low">Low</string>
     <string name="quality_auto_note">Automatic starts from the connection\'s own estimate and then follows the music: a track that stalls or is slow to start drops it a step, and several quick ones in a row raise it again.</string>
     <string name="quality_restarts">Changing this reloads what is playing.</string>
-    <string name="premium_required">Square needs Spotify Premium. A free account can sign in, but Spotify does not stream to a client like this one.</string>
+    <string name="premium_required">musicaholic needs Spotify Premium. A free account can sign in, but Spotify does not stream to a client like this one.</string>
     <string name="new_playlist">New playlist</string>
     <string name="rename">Rename</string>
     <string name="delete">Delete</string>
@@ -364,20 +364,20 @@
     <string name="settings_group_help_summary">Community, discussions and problems</string>
     <string name="settings_group_permissions_summary">What the app asks Spotify for</string>
     <string name="youtube_sign_in_required">This song plays only when signed in to YouTube Music</string>
-    <string name="youtube_signed_in_unplayable">YouTube plays this song only to signed-in accounts, and Square cannot read it yet</string>
+    <string name="youtube_signed_in_unplayable">YouTube plays this song only to signed-in accounts, and musicaholic cannot read it yet</string>
     <string name="page_app_summary">Language, bar, system and links</string>
     <string name="page_downloads">Downloads and storage</string>
     <string name="storage_cleanup">Cleaning up</string>
     <string name="app_clear_cache">Clear the app\'s caches</string>
-    <string name="app_clear_cache_done">Cleared — the app rebuilds them as it goes</string>
+    <string name="app_clear_cache_done">Cleared â€” the app rebuilds them as it goes</string>
     <string name="storage_music">Music</string>
     <string name="storage_extras">Covers, lyrics and Canvases</string>
     <string name="storage_caches">App caches</string>
     <string name="page_downloads_summary">What is on the phone, and what is fetched</string>
     <string name="keep_playing_on_close">Keep playing when the app is closed</string>
-    <string name="keep_playing_on_close_note">Swiping Square out of the recents leaves the music playing. The notification still stops it.</string>
+    <string name="keep_playing_on_close_note">Swiping musicaholic out of the recents leaves the music playing. The notification still stops it.</string>
     <string name="pause_for_other_apps">Pause when another app plays</string>
-    <string name="pause_for_other_apps_note">If another app takes over the sound, Square pauses. Turn this off if the music keeps pausing on its own: it will play on, over videos and voice messages too.</string>
+    <string name="pause_for_other_apps_note">If another app takes over the sound, musicaholic pauses. Turn this off if the music keeps pausing on its own: it will play on, over videos and voice messages too.</string>
     <string name="sponsor_block">Skip the non-music parts</string>
     <string name="sponsor_block_note">Intros, sketches and talking in music videos, as marked by SponsorBlock\'s community. Only the video id is sent.</string>
     <string name="page_app_bar">Bottom bar</string>
@@ -386,10 +386,10 @@
     <string name="app_system_settings">App settings on Android</string>
     <string name="app_battery_settings">Battery settings</string>
     <string name="app_clear_list_cache">Clear the saved playlists</string>
-    <string name="app_clear_list_cache_done">Cleared — they are read again as you open them</string>
+    <string name="app_clear_list_cache_done">Cleared â€” they are read again as you open them</string>
     <string name="page_about_summary">Version, permissions, licences and the developer</string>
     <string name="playing_on">Playing on %1$s</string>
-    <string name="switching">Switching…</string>
+    <string name="switching">Switchingâ€¦</string>
     <string name="in_a_playlist">Already in a playlist</string>
     <string name="effect_quality">Effect quality</string>
     <string name="effect_quality_high">Faithful</string>
@@ -398,7 +398,7 @@
     <string name="effect_quality_light_note">The phone does the work. Kinder to older devices, rougher on attacks.</string>
     <string name="liked_songs">Liked Songs</string>
     <string name="local_files">Local files</string>
-    <string name="local_files_needs_permission">Square can see the music on this phone once you allow it.</string>
+    <string name="local_files_needs_permission">musicaholic can see the music on this phone once you allow it.</string>
     <string name="local_files_allow">Allow</string>
     <string name="pinned">Pinned</string>
     <string name="pin">Pin to the top</string>
@@ -453,14 +453,14 @@
     <string name="remove_download">Remove download</string>
     <string name="cancel_download">Cancel download</string>
     <string name="playback_refused">Spotify isn\'t letting songs play right now. Try again in a few minutes. If it keeps happening, sign out and sign in again.</string>
-    <string name="playback_refused_account_soloist">Spotify doesn\'t let this account play songs through librespot. Choose Soloist in Settings → Playback: it plays them.</string>
-    <string name="playback_refused_account">Spotify doesn\'t let this account play songs in apps like Square. It isn\'t something the app can fix; another Premium account may work.</string>
+    <string name="playback_refused_account_soloist">Spotify doesn\'t let this account play songs through librespot. Choose Soloist in Settings â†’ Playback: it plays them.</string>
+    <string name="playback_refused_account">Spotify doesn\'t let this account play songs in apps like musicaholic. It isn\'t something the app can fix; another Premium account may work.</string>
     <string name="downloaded">Downloaded</string>
     <string name="local_file">Local file</string>
     <string name="imported_file">Imported file</string>
     <string name="upload_action">Import to Spotify library</string>
     <string name="upload_no_room">No room left for imports on Spotify</string>
-    <string name="upload_failed">“%1$s” could not be imported</string>
+    <string name="upload_failed">â€œ%1$sâ€ could not be imported</string>
     <string name="create_import">Import to Your Library</string>
     <string name="create_import_note">Keep your local files on Spotify</string>
     <string name="import_row">Import</string>
@@ -470,21 +470,21 @@
     <string name="uploads_used">%1$s of %2$d import hours used</string>
     <string name="uploads_running">Importing: %1$d</string>
     <string name="upload_channel">Imports</string>
-    <string name="upload_stage_prepare">Preparing the file…</string>
-    <string name="upload_stage_send">Uploading to Spotify · %1$d%%</string>
-    <string name="upload_stage_ready">Spotify is preparing it…</string>
+    <string name="upload_stage_prepare">Preparing the fileâ€¦</string>
+    <string name="upload_stage_send">Uploading to Spotify Â· %1$d%%</string>
+    <string name="upload_stage_ready">Spotify is preparing itâ€¦</string>
     <string name="upload_count">%1$d of %2$d</string>
     <string name="upload_over_done">It is in your Spotify library</string>
     <string name="upload_over_pending">Uploaded. Spotify is still preparing it</string>
     <string name="upload_over_already">It was already in your Spotify library</string>
     <string name="upload_over_failed">It could not be imported</string>
-    <string name="upload_batch_over">Imported: %1$d · Not imported: %2$d</string>
+    <string name="upload_batch_over">Imported: %1$d Â· Not imported: %2$d</string>
     <string name="import_info">About imports</string>
     <string name="import_info_what">Importing puts an audio file of yours in your Spotify library. You can then play it on every device with your account, even where the file is not.</string>
     <string name="import_info_how">How to import</string>
     <string name="import_info_how_text">Tap Import and choose one or more files, or open the menu of a song on this device.</string>
     <string name="import_info_play">Streamed or on this device</string>
-    <string name="import_info_play_text">Imported songs are streamed, and use data. Those under “This device only” play from the phone, without a connection too.</string>
+    <string name="import_info_play_text">Imported songs are streamed, and use data. Those under â€œThis device onlyâ€ play from the phone, without a connection too.</string>
     <string name="import_info_room">Room and privacy</string>
     <string name="import_info_room_text">Imports count towards your account\'s hours, shown under the title. They stay private unless you share them on Spotify. Import only files you have the right to use.</string>
     <string name="import_info_remove">Removing one</string>
@@ -494,8 +494,8 @@
     <string name="download_count">%1$d downloaded</string>
     <string name="download_progress_count">%1$d of %2$d</string>
     <string name="download_partial">%1$d of %2$d available</string>
-    <string name="download_waiting_wifi">Waiting for Wi‑Fi</string>
-    <string name="download_waiting_wifi_hint">Downloads will start on Wi‑Fi. To use mobile data too, turn off “%3$s” in %1$s → %2$s.</string>
+    <string name="download_waiting_wifi">Waiting for Wiâ€‘Fi</string>
+    <string name="download_waiting_wifi_hint">Downloads will start on Wiâ€‘Fi. To use mobile data too, turn off â€œ%3$sâ€ in %1$s â†’ %2$s.</string>
     <string name="download_waiting_network">Waiting for a connection</string>
     <string name="download_waiting_engine">Waiting for Spotify</string>
     <string name="download_refused_title">Spotify won\'t let this account download</string>
@@ -503,8 +503,8 @@
     <string name="download_extras">Finishing covers and lyrics</string>
     <string name="download_quality">Download quality</string>
     <string name="download_quality_note">What a download is kept at. There is no automatic setting here: a download happens once and stays, so it should not be the copy your connection happened to allow that minute.</string>
-    <string name="download_wifi_only">Download over Wi‑Fi only</string>
-    <string name="download_wifi_only_note">On mobile data downloads wait, and start again by themselves once you are on Wi‑Fi.</string>
+    <string name="download_wifi_only">Download over Wiâ€‘Fi only</string>
+    <string name="download_wifi_only_note">On mobile data downloads wait, and start again by themselves once you are on Wiâ€‘Fi.</string>
     <string name="download_liked_songs">Keep Liked Songs offline</string>
     <string name="download_liked_songs_note">Downloads everything you have liked, and follows every heart you add or remove.</string>
     <string name="download_storage">Storage</string>
@@ -515,18 +515,18 @@
     <string name="download_failed_count">%1$d could not be downloaded</string>
     <string name="download_retry_failed">Try again</string>
     <string name="download_refetch_extras">Re-fetch covers and lyrics</string>
-    <string name="download_refetch_started">Asking for them again — they arrive as the downloads run</string>
+    <string name="download_refetch_started">Asking for them again â€” they arrive as the downloads run</string>
     <string name="downloaded_tracks">Downloaded songs</string>
     <string name="offline_mode">Offline mode</string>
     <string name="offline_mode_note">Play only what is downloaded, and ask Spotify for nothing.</string>
-    <string name="offline_banner_manual">Offline — you turned this on</string>
-    <string name="offline_banner_slow">Offline — the connection is worse than your downloads</string>
-    <string name="offline_banner_no_network">Offline — no connection</string>
+    <string name="offline_banner_manual">Offline â€” you turned this on</string>
+    <string name="offline_banner_slow">Offline â€” the connection is worse than your downloads</string>
+    <string name="offline_banner_no_network">Offline â€” no connection</string>
     <string name="search_offline">Search needs a connection.</string>
     <string name="go_online">Go online</string>
-    <string name="offline_retrying">Trying…</string>
+    <string name="offline_retrying">Tryingâ€¦</string>
     <string name="radio_of">Radio of %1$s</string>
-    <string name="remove_download_confirm">Take the downloaded songs of “%1$s” off this phone?</string>
+    <string name="remove_download_confirm">Take the downloaded songs of â€œ%1$sâ€ off this phone?</string>
     <string name="remove_download_confirm_action">Remove</string>
     <string name="tab_new">New</string>
     <string name="tab_radio">Radio</string>
@@ -583,11 +583,11 @@
     <string name="video_unavailable">The official video can\'t be played: showing the song\'s own video.</string>
     <string name="added_to_queue">Added to queue: %s</string>
     <string name="videos">Videos</string>
-    <string name="device_this_app" translatable="false">%1$s (Square)</string>
+    <string name="device_this_app" translatable="false">%1$s (musicaholic)</string>
     <string name="web_playback_on">Spotify refuses this account the keys its songs need: playing them the way the web player does. Spotify Connect and downloads are not available this way.</string>
 
     <!-- Official Spotify SDK proof of concept. -->
-    <string name="web_sdk_title">Spotify Web Playback · prototype</string>
+    <string name="web_sdk_title">Spotify Web Playback Â· prototype</string>
     <string name="web_sdk_open">Open playback test</string>
     <string name="web_sdk_explainer">Test the official Spotify player with a Premium account. Register your own developer app with Web Playback SDK enabled, then enter its Client ID.</string>
     <string name="web_sdk_redirect">On the dashboard, open your app, tick Web Playback SDK and add this redirect URI:</string>
@@ -595,7 +595,7 @@
     <string name="web_sdk_reauthorize">Authorize again</string>
     <string name="web_sdk_check">Check compatibility</string>
     <string name="web_sdk_connect">Connect player</string>
-    <string name="web_sdk_loading">Checking and connecting…</string>
+    <string name="web_sdk_loading">Checking and connectingâ€¦</string>
     <string name="web_sdk_ready">Player ready</string>
     <string name="web_sdk_capable">DRM supported. Sign in to test Spotify playback.</string>
     <string name="web_sdk_idle">Player stopped</string>
@@ -613,7 +613,7 @@
     <string name="web_sdk_play_error">Player connection or playback failed. Stop the test and reconnect.</string>
     <string name="web_sdk_failed">Player unavailable</string>
     <string name="web_sdk_recovery_title">Turn on Spotify playback</string>
-    <string name="web_sdk_recovery_explainer">Spotify won’t play this account’s songs in Square’s usual player. Square can use Spotify’s official web player instead, signed in through your developer app.</string>
+    <string name="web_sdk_recovery_explainer">Spotify wonâ€™t play this accountâ€™s songs in Squareâ€™s usual player. musicaholic can use Spotifyâ€™s official web player instead, signed in through your developer app.</string>
     <string name="web_sdk_enable">Enable playback</string>
     <string name="web_sdk_settings_title">Alternative Spotify playback</string>
     <string name="web_sdk_limits">With this player, crossfade, audio effects, karaoke, sound quality and downloads are not available.</string>
@@ -646,18 +646,18 @@
 
     <string name="recap_title">Your month in music</string>
     <string name="recap_plays">%1$d plays</string>
-    <string name="recap_minutes">%1$d minutes in Square</string>
+    <string name="recap_minutes">%1$d minutes in musicaholic</string>
     <string name="recap_details">See your favourites</string>
     <string name="recap_hide">Hide details</string>
     <string name="recap_previous">Previous month</string>
     <string name="recap_next">Next month</string>
     <string name="recap_tracks">Most played songs</string>
     <string name="recap_artists">Most played artists</string>
-    <string name="recap_partial">Includes saved listens and recent Spotify history. Earlier or unsynced listens may be missing. Minutes are measured only in Square.</string>
+    <string name="recap_partial">Includes saved listens and recent Spotify history. Earlier or unsynced listens may be missing. Minutes are measured only in musicaholic.</string>
     <string name="smart_shuffle">Smart Shuffle</string>
     <string name="smart_shuffle_unavailable">Smart Shuffle is not available for this playlist right now.</string>
     <string name="telegram_community">Telegram community</string>
-    <string name="login_in_progress">Signing in to Spotify…</string>
+    <string name="login_in_progress">Signing in to Spotifyâ€¦</string>
     <string name="login_channel">Signing in</string>
     <string name="queue_now_playing">Now playing</string>
     <string name="queue_next_in_queue">Next in queue</string>
@@ -679,12 +679,12 @@
     <string name="new_release_followed_tag">From your artists</string>
     <string name="recap_song_of_month">Song of the month</string>
     <string name="recap_stat_plays">plays</string>
-    <string name="recap_stat_minutes">minutes in Square</string>
+    <string name="recap_stat_minutes">minutes in musicaholic</string>
     <string name="recap_empty">No listens this month yet.</string>
-    <string name="recap_partial_youtube">Includes what you play in Square and, while Square is open, your YouTube Music history. Plays from other apps and devices are approximate: YouTube does not say when, only the day.</string>
+    <string name="recap_partial_youtube">Includes what you play in musicaholic and, while musicaholic is open, your YouTube Music history. Plays from other apps and devices are approximate: YouTube does not say when, only the day.</string>
     <string name="widget_description">Now playing, its controls and your recent playlists</string>
     <string name="widget_nothing_playing">Nothing playing</string>
-    <string name="widget_open_app">Open Square</string>
+    <string name="widget_open_app">Open musicaholic</string>
     <string name="animated_cover_source">Source</string>
     <string name="animated_cover_spotify">Spotify (Canvas)</string>
     <string name="animated_cover_apple">Apple Music</string>
@@ -693,7 +693,7 @@
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="font_title">Font</string>
-    <string name="font_system">Use the phone’s font</string>
+    <string name="font_system">Use the phoneâ€™s font</string>
     <string name="font_serif_artists">Serif artist names</string>
     <string name="youtube_quality_auto">Automatic: high on Wi-Fi, low on mobile data</string>
     <string name="youtube_quality_high">High (about 128 kbps)</string>
@@ -714,7 +714,7 @@
     <string name="lyrics_uploaded_by">uploaded by</string>
     <string name="lyrics_made_by">made by</string>
     <string name="spicy_lyrics_title">Spicy Lyrics</string>
-    <string name="spicy_lyrics_note">Optional. With your own key, Spicy Lyrics is asked for lyrics too, often synced to the syllable. Get the key from Square\'s page on Spicy Lyrics.</string>
+    <string name="spicy_lyrics_note">Optional. With your own key, Spicy Lyrics is asked for lyrics too, often synced to the syllable. Get the key from musicaholic\'s page on Spicy Lyrics.</string>
     <string name="spicy_lyrics_key">Spicy Lyrics key</string>
     <string name="spicy_lyrics_get_key">Get a key</string>
     <string name="spicy_lyrics_remove">Remove the key</string>
@@ -724,15 +724,15 @@
     <string name="lyrics_preferred_auto">Automatic (best available)</string>
     <string name="lyrics_preferred_note">Only lyrics from the chosen source are shown: if it has none for the song, no lyrics are shown. Automatic picks the best available.</string>
     <string name="youtube_account_fallback_name">Google account</string>
-    <string name="youtube_sign_in_failed">Couldn\'t sign in to YouTube Music. Try again, and if it keeps happening, save a report in Settings → About.</string>
+    <string name="youtube_sign_in_failed">Couldn\'t sign in to YouTube Music. Try again, and if it keeps happening, save a report in Settings â†’ About.</string>
     <string name="spotify_dj" translatable="false">DJ</string>
     <string name="spotify_dj_title">Spotify DJ, with its voice</string>
-    <string name="spotify_dj_starting">The DJ is getting ready…</string>
+    <string name="spotify_dj_starting">The DJ is getting readyâ€¦</string>
     <string name="spotify_dj_failed">The DJ isn\'t available right now. Try again later.</string>
     <string name="spotify_dj_talking">is talking</string>
     <string name="link_copied_open_browser">Couldn\'t open the browser. The link is copied: paste it there.</string>
-    <string name="youtube_signing_in">Signing in…</string>
-    <string name="youtube_sign_in_private">Your password goes only to Google. Square keeps the session Google gives back.</string>
+    <string name="youtube_signing_in">Signing inâ€¦</string>
+    <string name="youtube_sign_in_private">Your password goes only to Google. musicaholic keeps the session Google gives back.</string>
     <string name="equalizer">Equalizer</string>
     <string name="page_equalizer_summary">A curve for each pair of headphones</string>
     <string name="eq_speaker">Phone speaker</string>
@@ -749,7 +749,7 @@
     <string name="eq_save_preset">Save as preset</string>
     <string name="eq_reset">Reset to flat</string>
     <string name="eq_hint">Touch and drag the bands</string>
-    <string name="eq_note">Each output keeps its own curve. When you connect other headphones, Square switches to theirs. Boosts lower the overall level by the same amount, so nothing clips.</string>
+    <string name="eq_note">Each output keeps its own curve. When you connect other headphones, musicaholic switches to theirs. Boosts lower the overall level by the same amount, so nothing clips.</string>
     <string name="eq_flat">Flat</string>
     <string name="eq_bass_boost">Bass boost</string>
     <string name="eq_bass_reducer">Bass reducer</string>
@@ -782,7 +782,7 @@
     <string name="lyrics_folder_title">Lyrics files</string>
     <string name="lyrics_folder_choose">Choose your music folder</string>
     <string name="lyrics_folder_forget">Forget the folder</string>
-    <string name="lyrics_folder_note">Square shows an .lrc file with the same name as the song beside it, like song.mp3 and song.lrc. From Android 13 it needs to be shown the folder your music is in. Lyrics written into the song’s tags are read without it.</string>
+    <string name="lyrics_folder_note">musicaholic shows an .lrc file with the same name as the song beside it, like song.mp3 and song.lrc. From Android 13 it needs to be shown the folder your music is in. Lyrics written into the songâ€™s tags are read without it.</string>
     <string name="stream_quality">Stream quality</string>
     <string name="stream_downloaded">playing from your download</string>
     <string name="stream_quality_lossless">Lossless</string>
@@ -798,23 +798,23 @@
     <string name="soloist_key">Soloist key</string>
     <string name="soloist_get_key">Get a key</string>
     <string name="soloist_step_download">2. Download Soloist</string>
-    <string name="soloist_download_note">Soloist comes from Spotify, about 13 MB. A build works for about 90 days and Square fetches the next one by itself.</string>
+    <string name="soloist_download_note">Soloist comes from Spotify, about 13 MB. A build works for about 90 days and musicaholic fetches the next one by itself.</string>
     <string name="soloist_download">Download Soloist</string>
     <string name="soloist_check_update">Check for a new build</string>
     <string name="soloist_downloaded">Downloaded</string>
     <string name="soloist_expires">Downloaded, works for %1$d more days</string>
-    <string name="soloist_downloading">Downloading…</string>
+    <string name="soloist_downloading">Downloadingâ€¦</string>
     <string name="soloist_download_failed">Download failed: %1$s</string>
-    <string name="soloist_launch_failed">Square could not start Soloist. Try starting it again.</string>
+    <string name="soloist_launch_failed">musicaholic could not start Soloist. Try starting it again.</string>
     <string name="soloist_step_account">3. Sign in</string>
     <string name="soloist_account_wait">Do steps 1 and 2 first.</string>
     <string name="soloist_account_pair">Open the Spotify app on a phone or computer on this Wi-Fi, tap the devices button and choose %1$s. This is needed only once.</string>
     <string name="soloist_account_done">Signed in as %1$s</string>
     <string name="soloist_error">Soloist says: %1$s</string>
-    <string name="onboarding_engine_intro">Square can play Spotify with one of two players. librespot works right away. Soloist is Spotify\'s own player, with lossless audio, and takes a few minutes to set up.</string>
+    <string name="onboarding_engine_intro">musicaholic can play Spotify with one of two players. librespot works right away. Soloist is Spotify\'s own player, with lossless audio, and takes a few minutes to set up.</string>
     <string name="onboarding_engine_librespot">Ready now, nothing to set up. Downloads always use it.</string>
     <string name="onboarding_engine_soloist">Spotify\'s official player, lossless audio. Needs Premium, a key and one sign-in.</string>
-    <string name="onboarding_engine_later">You can switch to Soloist later in Settings › Playback › Audio.</string>
+    <string name="onboarding_engine_later">You can switch to Soloist later in Settings â€º Playback â€º Audio.</string>
     <string name="onboarding_engine_key_saved">Key saved</string>
     <string name="onboarding_engine_ready">Soloist is ready and will play your music.</string>
     <string name="onboarding_optional">Optional</string>
@@ -824,7 +824,7 @@
     <string name="soloist_setup">Set up Soloist</string>
     <string name="jam_title">Jam</string>
     <string name="jam_start">Start a Jam</string>
-    <string name="jam_start_note">Listen together on Square: everyone who joins adds to the same queue.</string>
+    <string name="jam_start_note">Listen together on musicaholic: everyone who joins adds to the same queue.</string>
     <string name="jam_needs_soloist">Jams work with Soloist as the player.</string>
     <string name="jam_join">Join</string>
     <string name="jam_join_link">Jam link</string>
@@ -842,7 +842,7 @@
     <string name="jam_of">Jam of %1$s</string>
     <string name="wrapped_title">Your Wrapped %1$d</string>
     <string name="wrapped_subtitle">Relive your year on Spotify.</string>
-    <string name="wrapped_go">Let’s go!</string>
+    <string name="wrapped_go">Letâ€™s go!</string>
     <string name="wrapped_chip" translatable="false">Wrapped</string>
     <string name="wrapped_for_you">Your top songs</string>
     <string name="lyrics_syllable">Syllable by syllable</string>
@@ -886,5 +886,34 @@
     <string name="create_blend_note">Your tastes and a friend\'s, in one playlist</string>
     <string name="create_jam_note">Listen together, wherever you are</string>
     <string name="web_api_optional">YOUR OWN KEY (OPTIONAL)</string>
-    <string name="web_api_fallback_explainer">Square works with your Spotify sign-in alone. If something does not load, it can also ask Spotify\'s web API, which limits requests per application: register an app of your own in the developer dashboard and paste its client ID here, and that limit is yours alone.</string>
+    <string name="web_api_fallback_explainer">musicaholic works with your Spotify sign-in alone. If something does not load, it can also ask Spotify\'s web API, which limits requests per application: register an app of your own in the developer dashboard and paste its client ID here, and that limit is yours alone.</string>
+    <string name="group_jam_overline">Up to %1$d listeners</string>
+    <string name="group_jam_live_overline">%1$d / %2$d listening</string>
+    <string name="group_jam_intro">Start a room or join with a code so up to 10 people listen to the same song at the same time on Wi-Fi or hotspot.</string>
+    <string name="group_jam_your_name">Your name</string>
+    <string name="group_jam_start">Start group Jam (max 10)</string>
+    <string name="group_jam_join_hint">Paste invite link or IP:CODE</string>
+    <string name="group_jam_join_clipboard">Join copied Jam</string>
+    <string name="group_jam_room_code">Room %1$s</string>
+    <string name="group_jam_capacity">%1$d / %2$d listening</string>
+    <string name="group_jam_full">Full (10/10)</string>
+    <string name="group_jam_now_playing">Now playing together</string>
+    <string name="group_jam_nothing_playing">Play a song on the host device to sync everyone.</string>
+    <string name="group_jam_waiting_host">Synced Â· waiting for host playback</string>
+    <string name="group_jam_members">Members</string>
+    <string name="group_jam_kick">Remove</string>
+    <string name="group_jam_guests_control">Guests can control playback</string>
+    <string name="group_jam_guests_control_note">Allow everyone in the room to change or play queued songs.</string>
+    <string name="group_jam_queue">Shared queue</string>
+    <string name="group_jam_queue_empty">No songs queued yet.</string>
+    <string name="group_jam_add_current">Add current song</string>
+    <string name="group_jam_added_by">Added by %1$s</string>
+    <string name="group_jam_spotify_soloist">Spotify Soloist Jam</string>
+    <string name="group_jam_mode_anywhere">Anywhere</string>
+    <string name="group_jam_mode_wifi">Same Wi-Fi</string>
+    <string name="group_jam_relay_hint">Relay URL (wss://your-relay.workers.dev)</string>
+    <string name="group_jam_relay_note">Encrypted end-to-end. Friends join from any network by link or QR (see jam-relay/ in the repo to host a free relay).</string>
+    <string name="group_jam_suggestions_title">Everyoneâ€™s Picks</string>
+    <string name="group_jam_suggestions_room_note">Swipe through songs &amp; playlists from everyone in this Jam</string>
+    <string name="group_jam_suggestions_idle_note">Swipe through your songs &amp; playlists â€” merged with friends when you Jam</string>
 </resources>
